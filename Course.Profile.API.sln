@@ -4,7 +4,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Course.Profile.API", "Cours
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Course.Profile.Application", "Course.Profile.Application\Course.Profile.Application.csproj", "{59B813C5-9F96-4D9B-B700-562EE3FB38BF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Course.Profile.Infraestructure", "Course.Profile.Infraestructure\Course.Profile.Infraestructure.csproj", "{1BA1F5A2-3D93-4A98-B9D7-E98BBF1CC0F5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Course.Profile.Infrastructure", "Course.Profile.Infrastructure\Course.Profile.Infrastructure.csproj", "{1BA1F5A2-3D93-4A98-B9D7-E98BBF1CC0F5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Course.Profile.Domain", "Course.Profile.Domain\Course.Profile.Domain.csproj", "{C0435E30-1A4F-4F71-A4B2-A4D9CEF0DABF}"
 EndProject

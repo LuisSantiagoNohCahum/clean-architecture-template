@@ -11,4 +11,15 @@
       <PackageReference Include="Scalar.AspNetCore.Swashbuckle" Version="2.10.3" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\Course.Profile.Application\Course.Profile.Application.csproj" />
+      <ProjectReference Include="..\Course.Profile.Infrastructure\Course.Profile.Infrastructure.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="Abstractions\" />
+      <Folder Include="Endpoints\" />
+      <Folder Include="Extensions\" />
+    </ItemGroup>
+
 </Project>

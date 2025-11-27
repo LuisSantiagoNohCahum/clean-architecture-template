@@ -1,0 +1,1 @@
+﻿namespace Course.Profile.Domain;
