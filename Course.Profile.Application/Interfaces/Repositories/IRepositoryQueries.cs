@@ -2,10 +2,10 @@
 
 public interface IRepositoryQueries<TModel, in TKey> where TModel : class
 {
-    Task<TModel> Get(TKey id);
-    Task<TModel> Get(Expression<Func<TModel, bool>> predicate);
-    Task<IEnumerable<TModel>> GetAll();
-    Task<IEnumerable<TModel>> GetAll(Expression<Func<TModel, bool>> predicate);
-    Task<IEnumerable<TModel>> GetAll(Expression<Func<TModel, bool>> predicate, int pageNumber, int pageSize);
-    Task<bool> Any(Expression<Func<TModel, bool>> predicate);
+    Task<TModel> GetAsync(TKey id, CancellationToken cancellationToken);
+    Task<TModel> GetAsync(Expression<Func<TModel, bool>> predicate, CancellationToken cancellationToken);
+    Task<IEnumerable<TModel>> GetAllAsync(CancellationToken cancellationToken);
+    Task<IEnumerable<TModel>> GetAllAsync(Expression<Func<TModel, bool>> predicate, CancellationToken cancellationToken);
+    Task<IEnumerable<TModel>> GetAllAsync(Expression<Func<TModel, bool>> predicate, int pageNumber, int pageSize, CancellationToken cancellationToken);
+    Task<bool> AnyAsync(Expression<Func<TModel, bool>> predicate, CancellationToken cancellationToken);
 }

@@ -3,17 +3,11 @@
     <PropertyGroup>
         <TargetFramework>net8.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
+        <Nullable>disable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
       <ProjectReference Include="..\Course.Profile.Application\Course.Profile.Application.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="DbContext\Seeds\" />
-      <Folder Include="Repositories\" />
-      <Folder Include="UnitOfWork\" />
     </ItemGroup>
 
     <ItemGroup>

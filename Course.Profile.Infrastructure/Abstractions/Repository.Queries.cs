@@ -4,33 +4,32 @@ namespace Course.Profile.Infrastructure.Abstractions;
 
 public abstract partial class Repository<TModel, TKey>
 {
-    public Task<TModel> Get(TKey id)
-    {
-        throw new NotImplementedException();
-    }
+    public async Task<TModel> GetAsync(TKey id, CancellationToken cancellationToken)
+        => await DbTable.AsNoTracking()
+            .Where(e => e.Id.Equals(id))?
+            .FirstOrDefaultAsync(cancellationToken);
+    
+    public async Task<TModel> GetAsync(Expression<Func<TModel, bool>> predicate, CancellationToken cancellationToken)
+        => await DbTable.AsNoTracking()
+            .Where(predicate)?
+            .FirstOrDefaultAsync(cancellationToken);
 
-    public Task<TModel> Get(Expression<Func<TModel, bool>> predicate)
-    {
-        throw new NotImplementedException();
-    }
+    public async Task<IEnumerable<TModel>> GetAllAsync(CancellationToken cancellationToken)
+        => await DbTable.AsNoTracking()
+            .ToListAsync(cancellationToken);
 
-    public Task<IEnumerable<TModel>> GetAll()
-    {
-        throw new NotImplementedException();
-    }
+    public async Task<IEnumerable<TModel>> GetAllAsync(Expression<Func<TModel, bool>> predicate, CancellationToken cancellationToken)
+        => await DbTable.AsNoTracking()
+            .Where(predicate)
+            .ToListAsync(cancellationToken);
 
-    public Task<IEnumerable<TModel>> GetAll(Expression<Func<TModel, bool>> predicate)
-    {
-        throw new NotImplementedException();
-    }
+    public async Task<IEnumerable<TModel>> GetAllAsync(Expression<Func<TModel, bool>> predicate, int pageNumber, int pageSize, CancellationToken cancellationToken)
+    => await DbTable.AsNoTracking()
+        .Where(predicate)
+        .Skip(pageNumber * pageSize)
+        .Take(pageSize)
+        .ToListAsync(cancellationToken);
 
-    public Task<IEnumerable<TModel>> GetAll(Expression<Func<TModel, bool>> predicate, int pageNumber, int pageSize)
-    {
-        throw new NotImplementedException();
-    }
-
-    public Task<bool> Any(Expression<Func<TModel, bool>> predicate)
-    {
-        throw new NotImplementedException();
-    }
+    public async Task<bool> AnyAsync(Expression<Func<TModel, bool>> predicate, CancellationToken cancellationToken)
+        => await DbTable.AsNoTracking().AnyAsync(predicate, cancellationToken);
 }
