@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddEndpoints(typeof(Program).Assembly);
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -13,6 +15,7 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 var app = builder.Build();
 
 app.UseApiConfigurations();
+app.MapEndpoints();
 
 if (app.Environment.IsDevelopment())
 {
@@ -28,12 +31,5 @@ if (app.Environment.IsDevelopment())
 // - Manual. Run dotnet ef database update (migration-name) [use for update database with specific migration file by default take last]. 
 // - Auto. use the rider menu assistant.
 // - Run Time. Get required service and use the migrate async method, optional with the migration name for specific migration.
-
-app.MapGet("/", () => "Hello World!");
-app.MapPost("/Login", async ([FromBody] Course.Profile.Domain.Dtos.CreateTokenDto request, Course.Profile.Application.Interfaces.ITokenService tokenService) =>
-{
-    var token = await tokenService.Create(request);
-    return Results.Ok(new { token });
-}).WithTags("Auth");
 
 app.Run();
