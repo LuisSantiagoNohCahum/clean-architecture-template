@@ -1,23 +1,21 @@
-﻿using Course.Profile.API.Abstractions;
+﻿
+using Course.Profile.API.Abstractions;
 using Course.Profile.Application.Interfaces;
 using Course.Profile.Domain.Dtos;
-using Microsoft.AspNetCore.Mvc;
 using HttpMethod = Course.Profile.API.Abstractions.HttpMethod;
 
 namespace Course.Profile.API.Endpoints.Auth;
 
-public sealed class LoginEndpoint(ITokenService tokenService): Endpoint<CreateTokenDto, dynamic>
+public sealed class LoginEndpoint: MinimalEndpoint
 {
     protected override void Configure()
-    {
-        WithRoute("/Auth/Login").
-        WithMethod(HttpMethod.Post);
-    }
+        => WithRoute("/Auth/Login")
+        .WithMethod(HttpMethod.Post);
 
-    public override async Task<dynamic> HandleAsync(CreateTokenDto request, CancellationToken cancellationToken)
+    [HandleMethod]
+    public async Task<IResult> HandleAsync(CreateTokenDto request, ITokenService tokenService, CancellationToken cancellationToken)
     {
         var token = await tokenService.Create(request);
-
-        return new { token };
+        return Results.Ok(new { token });
     }
 }
