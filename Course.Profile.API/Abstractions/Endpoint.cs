@@ -9,6 +9,7 @@ public abstract class Endpoint<TRequest, TResponse>: IEndpoint<TRequest, TRespon
     private string _route = "/";
     private string[] _routeParts = [ ];
     private Action<RouteHandlerBuilder> _configurations;
+    private Func<TResponse, IResult> _result;
 
     public void MapEndpoint(IEndpointRouteBuilder routeBuilder)
     {
@@ -34,7 +35,7 @@ public abstract class Endpoint<TRequest, TResponse>: IEndpoint<TRequest, TRespon
     private async Task<IResult> Execute(TRequest request, CancellationToken cancellationToken)
     {
         var response = await HandleAsync(request, cancellationToken);
-        return Results.Ok(response);
+        return _result is null ? Results.Ok(response) : _result.Invoke(response);
     }
 
     protected virtual void Configure()
@@ -69,6 +70,9 @@ public abstract class Endpoint<TRequest, TResponse>: IEndpoint<TRequest, TRespon
         _configurations = configurations;
         return this;
     }
+
+    protected void SendResult(Func<TResponse, IResult> result)
+        => _result = result;
 
     public abstract Task<TResponse> HandleAsync(TRequest request, CancellationToken cancellationToken);
 }

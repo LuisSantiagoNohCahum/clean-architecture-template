@@ -17,6 +17,7 @@ public sealed class LoginEndpoint(ITokenService tokenService): Endpoint<CreateTo
     public override async Task<dynamic> HandleAsync(CreateTokenDto request, CancellationToken cancellationToken)
     {
         var token = await tokenService.Create(request);
+
         return new { token };
     }
 }
