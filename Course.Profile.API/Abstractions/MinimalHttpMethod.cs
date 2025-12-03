@@ -1,6 +1,6 @@
 ﻿namespace Course.Profile.API.Abstractions;
 
-public enum HttpMethod
+public enum MinimalHttpMethod
 {
     Get,
     Post,

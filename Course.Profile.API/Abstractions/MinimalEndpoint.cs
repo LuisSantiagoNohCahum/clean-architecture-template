@@ -7,7 +7,7 @@ namespace Course.Profile.API.Abstractions;
 public abstract class MinimalEndpoint: IEndpoint
 {
     private const string FallbackRoute = "/";
-    private HttpMethod _httpMethod = HttpMethod.Get;
+    private MinimalHttpMethod _httpMethod = MinimalHttpMethod.Get;
     private string _route = "/";
     private string[] _routeParts = [ ];
     private Action<RouteHandlerBuilder> _configurations;
@@ -28,13 +28,13 @@ public abstract class MinimalEndpoint: IEndpoint
 
         var endpoint = _httpMethod switch
         {
-            HttpMethod.Get => routeBuilder.MapGet(_route, delegateHandler),
-            HttpMethod.Post => routeBuilder.MapPost(_route, delegateHandler),
-            HttpMethod.Put => routeBuilder.MapPut(_route, delegateHandler),
-            HttpMethod.Delete => routeBuilder.MapDelete(_route, delegateHandler),
-            HttpMethod.Patch => routeBuilder.MapPatch(_route, delegateHandler),
-            HttpMethod.Options => routeBuilder.MapMethods(_route, ["OPTIONS"], delegateHandler),
-            HttpMethod.Head => routeBuilder.MapMethods(_route, ["HEAD"], delegateHandler),
+            MinimalHttpMethod.Get => routeBuilder.MapGet(_route, delegateHandler),
+            MinimalHttpMethod.Post => routeBuilder.MapPost(_route, delegateHandler),
+            MinimalHttpMethod.Put => routeBuilder.MapPut(_route, delegateHandler),
+            MinimalHttpMethod.Delete => routeBuilder.MapDelete(_route, delegateHandler),
+            MinimalHttpMethod.Patch => routeBuilder.MapPatch(_route, delegateHandler),
+            MinimalHttpMethod.Options => routeBuilder.MapMethods(_route, ["OPTIONS"], delegateHandler),
+            MinimalHttpMethod.Head => routeBuilder.MapMethods(_route, ["HEAD"], delegateHandler),
             _ => throw new NotImplementedException()
         };
         
@@ -47,7 +47,7 @@ public abstract class MinimalEndpoint: IEndpoint
     protected virtual void Configure()
     {
         WithRoute(string.Empty)
-            .WithMethod(HttpMethod.Get)
+            .WithMethod(MinimalHttpMethod.Get)
             .WithConfiguration(null);
     }
 
@@ -67,7 +67,7 @@ public abstract class MinimalEndpoint: IEndpoint
         return this; 
     }
     
-    public MinimalEndpoint WithMethod(HttpMethod httpMethod)
+    public MinimalEndpoint WithMethod(MinimalHttpMethod httpMethod)
     {
         _httpMethod = httpMethod;
         return  this;
