@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Course.Profile.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251127190834_Initial")]
-    partial class Initial
+    [Migration("20251203225235_InitialFixed")]
+    partial class InitialFixed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -84,6 +84,7 @@ namespace Course.Profile.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("EnableTwoFactorAuth")
@@ -107,6 +108,19 @@ namespace Course.Profile.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "luisnc@gmail.com",
+                            EnableTwoFactorAuth = false,
+                            IsActive = true,
+                            Name = "Santiago Noh",
+                            Password = "bfvCDfTIzVG7o6zCTgGbNeZeKPONjF5Ndj0YEUcQ9YJG34ODOgeXG8zXsh7TTDcd",
+                            UpdatedAt = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Course.Profile.Domain.Models.Profile", b =>

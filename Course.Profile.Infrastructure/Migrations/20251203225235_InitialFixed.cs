@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Course.Profile.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class Initial : Migration
+    public partial class InitialFixed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,7 +18,7 @@ namespace Course.Profile.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Password = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     EnableTwoFactorAuth = table.Column<bool>(type: "bit", nullable: false),
@@ -58,6 +58,11 @@ namespace Course.Profile.Infrastructure.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
+
+            migrationBuilder.InsertData(
+                table: "Users",
+                columns: new[] { "Id", "CreatedAt", "CreatedBy", "Email", "EnableTwoFactorAuth", "IsActive", "Name", "Password", "UpdatedAt", "UpdatedBy" },
+                values: new object[] { 1, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc), null, "luisnc@gmail.com", false, true, "Santiago Noh", "bfvCDfTIzVG7o6zCTgGbNeZeKPONjF5Ndj0YEUcQ9YJG34ODOgeXG8zXsh7TTDcd", new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc), null });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Profiles_UserId",

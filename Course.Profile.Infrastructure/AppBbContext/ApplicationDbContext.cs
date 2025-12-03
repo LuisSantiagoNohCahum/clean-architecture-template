@@ -1,5 +1,7 @@
 ﻿using System.Security.Claims;
+using Course.Profile.Infrastructure.AppBbContext.Configurations;
 using Microsoft.AspNetCore.Http;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace Course.Profile.Infrastructure.AppBbContext;
@@ -15,6 +17,8 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
+        // Remark. Suppres EF Core 9 pending changes warning.
+        optionsBuilder.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
     }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -22,12 +26,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         base.OnModelCreating(modelBuilder);
         ConfigureModelKeyGenerationStrategy(modelBuilder);
         
-        // TODO. Apply configurations.
-        modelBuilder.Entity<User>()
-            .HasOne(u => u.Profile)
-            .WithOne(p => p.User)
-            .HasForeignKey<Profile>(p => p.UserId)
-            .IsRequired();
+        modelBuilder.ApplyConfiguration(new UserConfiguration());
     }
 
     public override int SaveChanges()
@@ -79,7 +78,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
             if (entityKeyType == typeof(int))
                 entityKeyProperty.SetValueGenerationStrategy(SqlServerValueGenerationStrategy.IdentityColumn);
             if (entityKeyType == typeof(Guid))
-                entityKeyProperty.ValueGenerated =  ValueGenerated.OnAdd;
+                entityKeyProperty.ValueGenerated = ValueGenerated.OnAdd;
             if (entityKeyType == typeof(string))
                 entityKeyProperty.SetDefaultValueSql("NEWID()");
         }

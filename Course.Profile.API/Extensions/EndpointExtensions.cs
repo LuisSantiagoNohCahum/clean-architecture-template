@@ -1,5 +1,7 @@
 ﻿using System.Reflection;
 using Course.Profile.API.Abstractions;
+using Course.Profile.Infrastructure.AppBbContext;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Course.Profile.API.Extensions;

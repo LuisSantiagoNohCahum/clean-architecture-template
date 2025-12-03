@@ -31,5 +31,6 @@ if (app.Environment.IsDevelopment())
 // - Manual. Run dotnet ef database update (migration-name) [use for update database with specific migration file by default take last]. 
 // - Auto. use the rider menu assistant.
 // - Run Time. Get required service and use the migrate async method, optional with the migration name for specific migration.
+await app.UpdateDatabase();
 
 app.Run();

@@ -81,6 +81,7 @@ namespace Course.Profile.Infrastructure.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("EnableTwoFactorAuth")
@@ -104,6 +105,19 @@ namespace Course.Profile.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Users");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "luisnc@gmail.com",
+                            EnableTwoFactorAuth = false,
+                            IsActive = true,
+                            Name = "Santiago Noh",
+                            Password = "xL0u2WQXA90ctzXMtta/rhOMHxkJ6Tv7U1hCTB0MjmGJt8a4+2kHrMG8CxEVkEm5",
+                            UpdatedAt = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("Course.Profile.Domain.Models.Profile", b =>
