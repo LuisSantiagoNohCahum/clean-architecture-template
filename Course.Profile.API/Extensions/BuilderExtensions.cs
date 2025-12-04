@@ -1,4 +1,5 @@
 ﻿using System.Text;
+using Course.Profile.API.Common;
 using Course.Profile.Domain.Constants;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -13,6 +14,7 @@ public static class BuilderExtensions
         services.AddAuthorization();
         services.AddCors();
         services.AddJwtAuthentication(configuration);
+        services.AddValidatorsFromAssembly(Assembly.Load("Course.Profile.Domain"), includeInternalTypes: true);
         return services;
     }
 

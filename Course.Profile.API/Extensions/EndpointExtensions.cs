@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using Course.Profile.API.Abstractions;
+using Course.Profile.API.Common;
 using Course.Profile.Infrastructure.AppBbContext;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -25,10 +26,13 @@ public static class EndpointExtensions
         // Remark. Difference between GetService<> and GetRequiredService<>
         var endpoints = app.Services.GetRequiredService<IEnumerable<IEndpoint>>();
         IEndpointRouteBuilder route = routeBuilder is null ? app : routeBuilder;
-        
+
         foreach (var endpoint in endpoints)
-            endpoint.MapEndpoint(route);
-        
+        {
+            endpoint.MapEndpoint(route)
+                .AddEndpointFilter<FluentValidatorFilter>(); ;
+        }
+
         return app;
     }
 }

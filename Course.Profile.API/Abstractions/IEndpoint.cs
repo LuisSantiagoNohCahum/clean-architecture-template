@@ -2,5 +2,5 @@
 
 public interface IEndpoint
 {
-    void MapEndpoint(IEndpointRouteBuilder routeBuilder);
+    RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder);
 }
