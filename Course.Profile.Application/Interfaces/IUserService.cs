@@ -1,9 +1,9 @@
 ﻿using Course.Profile.Domain.Requests.User;
 
-namespace Course.Profile.Application.Interfaces
+namespace Course.Profile.Application.Interfaces;
+
+public interface IUserService
 {
-    public interface IUserService
-    {
-        Task<Response<string>> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken);
-    }
+    Task<Response<string>> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken);
 }
+

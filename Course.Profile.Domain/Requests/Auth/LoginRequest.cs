@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿namespace Course.Profile.Domain.Requests.Auth;
 
-namespace Course.Profile.Domain.Requests.Auth
+public sealed class LoginRequest
 {
-    public class LoginRequest
-    {
-        public string Email { get; set; }
-        public string Password { get; set; }
-        public bool KeepSessionAlive { get; set; }
-    }
+    public string Email { get; set; }
+    public string Password { get; set; }
+    public bool KeepSessionAlive { get; set; }
 }
+

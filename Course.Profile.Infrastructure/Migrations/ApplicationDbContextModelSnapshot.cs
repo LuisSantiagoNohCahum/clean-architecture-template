@@ -66,6 +66,47 @@ namespace Course.Profile.Infrastructure.Migrations
                     b.ToTable("Profiles");
                 });
 
+            modelBuilder.Entity("Course.Profile.Domain.Models.RefreshToken", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("CreatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("ExpiresOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Token")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("UpdatedBy")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Token")
+                        .IsUnique();
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("RefreshTokens");
+                });
+
             modelBuilder.Entity("Course.Profile.Domain.Models.User", b =>
                 {
                     b.Property<int>("Id")
@@ -118,7 +159,7 @@ namespace Course.Profile.Infrastructure.Migrations
                             EnableTwoFactorAuth = false,
                             IsActive = true,
                             Name = "Santiago Noh",
-                            Password = "HAqAG3v710rS1GVPKXoaOr1qfvEDinbi13yXXL0vakLcwLPWwfzmxAoTB2sC9lVT",
+                            Password = "DiNueAk3Ebp+c4oe1oQnNJJi7GipFs+TB10suuMmMLkE2z73OwhNHflIjhPTpeLP",
                             UpdatedAt = new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
@@ -128,6 +169,17 @@ namespace Course.Profile.Infrastructure.Migrations
                     b.HasOne("Course.Profile.Domain.Models.User", "User")
                         .WithOne("Profile")
                         .HasForeignKey("Course.Profile.Domain.Models.Profile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Course.Profile.Domain.Models.RefreshToken", b =>
+                {
+                    b.HasOne("Course.Profile.Domain.Models.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

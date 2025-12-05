@@ -15,7 +15,7 @@
 // - See: https://stackoverflow.com/questions/56803788/recommended-way-to-clean-old-entity-framework-core-migrations
 
 // Revert Migration
-// - Run update database with the older target migration name, wen finish run remove the last migration and create the new migration with the same name
+// - Run update database with the older target migration name, wen finish run remove the last migration and create the new migration with the same name, finally apply the last.
 
 // Allow Nulls.
 // - For column with allow null values set the '?' in the property and update database (with this aproach dont need enable Nullable in proyect)

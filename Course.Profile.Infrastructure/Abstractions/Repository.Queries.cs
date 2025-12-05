@@ -1,6 +1,4 @@
-﻿using System.Linq.Expressions;
-
-namespace Course.Profile.Infrastructure.Abstractions;
+﻿namespace Course.Profile.Infrastructure.Abstractions;
 
 public abstract partial class Repository<TModel, TKey>
 {

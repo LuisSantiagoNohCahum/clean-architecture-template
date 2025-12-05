@@ -1,8 +1,4 @@
-﻿using System.Linq.Expressions;
-using EFCore.BulkExtensions;
-using Microsoft.EntityFrameworkCore.Query;
-
-namespace Course.Profile.Infrastructure.Abstractions;
+﻿namespace Course.Profile.Infrastructure.Abstractions;
 
 public abstract partial class Repository<TModel, TKey>
 {

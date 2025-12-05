@@ -1,7 +1,4 @@
-﻿using System.Text;
-using Course.Profile.API.Common;
-using Course.Profile.Domain.Constants;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 
 namespace Course.Profile.API.Extensions;
@@ -38,6 +35,7 @@ public static class BuilderExtensions
                 IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration[ConfigConstants.JwtSigninKey] ?? string.Empty))
             };
         });
+
         return services;
     }
 }

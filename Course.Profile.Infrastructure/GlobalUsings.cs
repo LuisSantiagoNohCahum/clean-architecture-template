@@ -3,3 +3,17 @@ global using Microsoft.EntityFrameworkCore;
 global using Course.Profile.Infrastructure.AppDbContext;
 global using Course.Profile.Domain.Abstractions;
 global using Course.Profile.Domain.Models;
+global using System.Linq.Expressions;
+global using EFCore.BulkExtensions;
+global using Microsoft.EntityFrameworkCore.Query;
+global using Course.Profile.Application.Interfaces.Repositories;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Course.Profile.Application.Helpers;
+global using Course.Profile.Infrastructure.AppDbContext.Configurations;
+global using System.Security.Claims;
+global using Microsoft.AspNetCore.Http;
+global using Microsoft.EntityFrameworkCore.Diagnostics;
+global using Microsoft.EntityFrameworkCore.Metadata;
+global using Course.Profile.Infrastructure.Abstractions;
+global using System.Collections;
+

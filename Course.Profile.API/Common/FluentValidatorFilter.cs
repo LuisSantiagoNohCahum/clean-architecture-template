@@ -1,45 +1,61 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Filters;
-using System.Net;
-using System.Text;
-using System.Text.Json;
+﻿using FluentValidation.Results;
 
-namespace Course.Profile.API.Common
+namespace Course.Profile.API.Common;
+
+public sealed class FluentValidatorFilter(IServiceProvider serviceProvider) : IEndpointFilter
 {
-    public class FluentValidatorFilter(IServiceProvider serviceProvider) : IEndpointFilter
+    private const string FailValidationMessage = "Ocurrio un error al validar la solicitud.";
+
+    public async ValueTask<object> InvokeAsync(EndpointFilterInvocationContext context, 
+                                               EndpointFilterDelegate next)
     {
-        public async ValueTask<object> InvokeAsync(EndpointFilterInvocationContext context, EndpointFilterDelegate next)
+        foreach (var arg in context.Arguments)
         {
-            foreach (var arg in context.Arguments)
+            (var IsValidator, var result) = await ValidateArgumentAsync(arg);
+
+            if (!IsValidator || result.IsValid)
+                continue;
+
+            var errors = result.Errors.Select(x => $"{x.PropertyName}: {x.ErrorMessage}").ToArray();
+            var response = Response.Fail(FailValidationMessage, HttpStatusCode.BadRequest, errors);
+
+            var options = new JsonSerializerOptions()
             {
-                var fallbackType = arg?.GetType();
-                var argumentType = Nullable.GetUnderlyingType(fallbackType) ?? fallbackType;
-                
-                if (argumentType is null)
-                    continue;
+                PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+            };
 
-                var targetValidatorType = typeof(IValidator<>).MakeGenericType(argumentType);
-                var validatorInstance = serviceProvider.GetService(targetValidatorType) as IValidator;
+            var jsonResponse = JsonSerializer.Serialize(response, options);
 
-                if (validatorInstance is null)
-                    continue;
-
-                var validationContext = new ValidationContext<object>(arg);
-                var result = await validatorInstance.ValidateAsync(validationContext);
-
-                if (result.IsValid)
-                    continue;
-
-                var errors = result.Errors.Select(x => $"{x.PropertyName}: {x.ErrorMessage}").ToArray();
-                var response = Domain.Response.Fail("Ocurrio un error al validar la solicitud.", HttpStatusCode.BadRequest, errors);
-                var jsonResponse = JsonSerializer.Serialize(response, new JsonSerializerOptions() { 
-                    PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-                });
-
-                return Results.Content(jsonResponse, "application/json", Encoding.UTF8, StatusCodes.Status400BadRequest);
-            }
-
-            return await next(context);
+            return Results.Content(jsonResponse, 
+                CommonConstants.ApplicationJson, 
+                Encoding.UTF8, 
+                StatusCodes.Status400BadRequest);
         }
+
+        return await next(context);
+    }
+
+    private async Task<(bool IsValidator, ValidationResult Result)> ValidateArgumentAsync(object argument)
+    {
+        var fallbackType = argument?.GetType();
+        var argumentType = Nullable.GetUnderlyingType(fallbackType) ?? fallbackType;
+
+        if (argumentType is null)
+        {
+            return (false, default);
+        }
+
+        var targetValidatorType = typeof(IValidator<>).MakeGenericType(argumentType);
+        var validatorInstance = serviceProvider.GetService(targetValidatorType) as IValidator;
+
+        if (validatorInstance is null)
+        {
+            return (false, default);
+        }
+
+        var validationContext = new ValidationContext<object>(argument);
+        var validationResult = await validatorInstance.ValidateAsync(validationContext);
+        return (true, validationResult);
     }
 }
+

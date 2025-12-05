@@ -1,9 +1,5 @@
-﻿using Course.Profile.Domain;
-using Course.Profile.Infrastructure.AppDbContext;
-using Microsoft.AspNetCore.Diagnostics;
+﻿using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
-using System.Net;
-using System.Text.Json;
 
 namespace Course.Profile.API.Extensions;
 

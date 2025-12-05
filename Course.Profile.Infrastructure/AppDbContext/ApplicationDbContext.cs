@@ -1,10 +1,5 @@
-﻿using System.Security.Claims;
-using Course.Profile.Infrastructure.AppDbContext.Configurations;
-using Microsoft.AspNetCore.Http;
-using Microsoft.EntityFrameworkCore.Diagnostics;
-using Microsoft.EntityFrameworkCore.Metadata;
+﻿namespace Course.Profile.Infrastructure.AppDbContext;
 
-namespace Course.Profile.Infrastructure.AppDbContext;
 using Profile = Domain.Models.Profile;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IServiceProvider serviceProvider) // TODO. Change to session wrapper
@@ -14,6 +9,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
     
     public DbSet<Profile> Profiles { get; set; }
     public DbSet<User> Users { get; set; }
+    public DbSet<RefreshToken> RefreshTokens { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -27,6 +23,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         ConfigureModelKeyGenerationStrategy(modelBuilder);
         
         modelBuilder.ApplyConfiguration(new UserConfiguration());
+        modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
     }
 
     public override int SaveChanges()

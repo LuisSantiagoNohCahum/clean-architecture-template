@@ -1,10 +1,6 @@
-﻿using System.Collections;
-using Course.Profile.Application.Interfaces.Repositories;
-using Course.Profile.Infrastructure.Abstractions;
+﻿namespace Course.Profile.Infrastructure.UnitOfWork;
 
-namespace Course.Profile.Infrastructure.UnitOfWork;
-
-public class UnitOfWork(ApplicationDbContext dbContext) : IUnitOfWork, IDisposable, IAsyncDisposable
+public sealed class UnitOfWork(ApplicationDbContext dbContext) : IUnitOfWork, IDisposable, IAsyncDisposable
 {
     private readonly Hashtable _repositories = new();
 

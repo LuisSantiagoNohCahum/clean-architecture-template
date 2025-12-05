@@ -1,11 +1,15 @@
 ﻿namespace Course.Profile.Infrastructure.AppDbContext.Configurations;
 
-using Course.Profile.Application.Helpers;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Profile = Course.Profile.Domain.Models.Profile;
+using Profile = Domain.Models.Profile;
 
-public class UserConfiguration: IEntityTypeConfiguration<User>
+internal sealed class UserConfiguration: IEntityTypeConfiguration<User>
 {
+    // Remark. Unidirectional and Bidirectional relation ef core
+    // Unidirectional. When the entity with the foreign key configure the single relation but the primary key model not contain a reference to the relational model. The unidirectional is applied when the With... method is called withoud arguments
+    // Unidirectional Example: RefreshTokens(UserId, User) [builder.HasOne(User).WithMany().ForeignKey(UserId)] -> User(Id)
+    // Bidirectional Example: RefreshTokens(UserId, User) -> User(ICollection<RefreshToken>) [ builder.HasMany(u => u.RefreshTokens).WithOne(p => p.User).HasForeignKey(p => p.UserId).HasPrincipalKey(u => u.Id)]
+    // Apply the same way in vicerversa case.
+
     public void Configure(EntityTypeBuilder<User> builder)
     {
         builder

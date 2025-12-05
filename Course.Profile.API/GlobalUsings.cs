@@ -1,6 +1,17 @@
 ﻿global using Course.Profile.Application;
 global using Course.Profile.Infrastructure;
 global using Course.Profile.API.Extensions;
+global using Course.Profile.Domain.Constants;
+global using Course.Profile.Domain.Dtos;
+global using Course.Profile.Domain;
 global using Scalar.AspNetCore;
 global using FluentValidation;
 global using System.Reflection;
+global using Microsoft.AspNetCore.Mvc;
+global using Course.Profile.API.Abstractions;
+global using Course.Profile.Application.Interfaces;
+global using Course.Profile.API.Common;
+global using System.Net;
+global using System.Text;
+global using System.Text.Json;
+global using Course.Profile.Infrastructure.AppDbContext;

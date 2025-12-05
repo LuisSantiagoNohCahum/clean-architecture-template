@@ -1,7 +1,8 @@
-﻿using Course.Profile.Application.Interfaces.Repositories;
-using Course.Profile.Infrastructure.Abstractions;
+﻿namespace Course.Profile.Infrastructure.Repositories;
 
-namespace Course.Profile.Infrastructure.Repositories;
+using Profile = Domain.Models.Profile;
 
-public class ProfileRepository(IServiceProvider serviceProvider)
-    : Repository<Domain.Models.Profile, Guid>(serviceProvider), IProfileRepository;
+public sealed class ProfileRepository(IServiceProvider serviceProvider)
+    : Repository<Profile, Guid>(serviceProvider), IProfileRepository;
+
+

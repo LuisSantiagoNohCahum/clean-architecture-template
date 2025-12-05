@@ -4,6 +4,6 @@ namespace Course.Profile.Application.Interfaces;
 
 public interface ITokenService
 {
-    Task<string> Create(CreateTokenDto user);
-    Task<bool> Validate(string token);
+    string Generate(GenerateTokenDto user);
+    string GenerateRefreshToken();
 }
