@@ -30,9 +30,9 @@ public static class BuilderExtensions
                 ValidateIssuer = true,
                 ValidateLifetime = true, 
                 ValidateIssuerSigningKey = true,
-                ValidIssuer = configuration[ConfigConstants.JwtIssuer],
-                ValidAudience = configuration[ConfigConstants.JwtAudience],
-                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration[ConfigConstants.JwtSigninKey] ?? string.Empty))
+                ValidIssuer = configuration[JwtSectionConstants.JwtIssuer],
+                ValidAudience = configuration[JwtSectionConstants.JwtAudience],
+                IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration[JwtSectionConstants.JwtSigninKey] ?? string.Empty))
             };
         });
 

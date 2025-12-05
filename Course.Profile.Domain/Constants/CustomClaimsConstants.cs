@@ -3,12 +3,12 @@
 /// <summary>
 /// Session custom claims of the currently logged-in user.
 /// </summary>
-public static class CustomClaims
+public static class CustomClaimsConstants
 {
     /// <summary>
     /// The current Id oh the logged-in user.
     /// </summary>
-    public const string UserId = "user-id";
+    public const string UserId = "user_id";
 
     /// <summary>
     /// The current email of the logged-in user.

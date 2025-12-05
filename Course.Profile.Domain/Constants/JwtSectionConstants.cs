@@ -3,7 +3,7 @@
 /// <summary>
 /// JWT configuration section constanst.
 /// </summary>
-public static class ConfigConstants
+public static class JwtSectionConstants
 {
     /// <summary>
     /// Key from configuration SigninKey section.

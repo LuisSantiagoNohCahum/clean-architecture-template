@@ -9,18 +9,18 @@ public sealed class TokenService(IConfiguration configuration) : ITokenService
 {
     public string Generate(GenerateTokenDto createToken)
     {
-        var signinKey = configuration.GetValue<string>(ConfigConstants.JwtSigninKey) ?? string.Empty;
-        var issuer = configuration.GetValue<string>(ConfigConstants.JwtIssuer) ?? string.Empty;
-        var audience = configuration.GetValue<string>(ConfigConstants.JwtAudience) ??  string.Empty;
-        var expireMinutes = configuration.GetValue<int>(ConfigConstants.JwtExpireMinutes);
+        var signinKey = configuration.GetValue<string>(JwtSectionConstants.JwtSigninKey) ?? string.Empty;
+        var issuer = configuration.GetValue<string>(JwtSectionConstants.JwtIssuer) ?? string.Empty;
+        var audience = configuration.GetValue<string>(JwtSectionConstants.JwtAudience) ??  string.Empty;
+        var expireMinutes = configuration.GetValue<int>(JwtSectionConstants.JwtExpireMinutes);
         
         var securityKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signinKey));
         var credentials = new SigningCredentials(securityKey, SecurityAlgorithms.HmacSha256);
         
         Claim[] claims =
         [
-            new (CustomClaims.UserId, createToken.UserId.ToString()),
-            new (CustomClaims.Email, createToken.Email)
+            new (CustomClaimsConstants.UserId, createToken.UserId.ToString()),
+            new (CustomClaimsConstants.Email, createToken.Email)
         ];
         
         var jwtToken = new JwtSecurityToken(issuer, audience, claims, expires: DateTime.UtcNow.AddMinutes(expireMinutes), signingCredentials: credentials );
