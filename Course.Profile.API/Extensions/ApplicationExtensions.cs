@@ -1,5 +1,5 @@
 ﻿using Course.Profile.Domain;
-using Course.Profile.Infrastructure.AppBbContext;
+using Course.Profile.Infrastructure.AppDbContext;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using System.Net;

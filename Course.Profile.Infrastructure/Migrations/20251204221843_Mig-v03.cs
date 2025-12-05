@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Course.Profile.Infrastructure.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialFixed : Migration
+    public partial class Migv03 : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -18,7 +18,7 @@ namespace Course.Profile.Infrastructure.Migrations
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Email = table.Column<string>(type: "nvarchar(450)", nullable: true),
                     Password = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     EnableTwoFactorAuth = table.Column<bool>(type: "bit", nullable: false),
@@ -62,13 +62,20 @@ namespace Course.Profile.Infrastructure.Migrations
             migrationBuilder.InsertData(
                 table: "Users",
                 columns: new[] { "Id", "CreatedAt", "CreatedBy", "Email", "EnableTwoFactorAuth", "IsActive", "Name", "Password", "UpdatedAt", "UpdatedBy" },
-                values: new object[] { 1, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc), null, "luisnc@gmail.com", false, true, "Santiago Noh", "bfvCDfTIzVG7o6zCTgGbNeZeKPONjF5Ndj0YEUcQ9YJG34ODOgeXG8zXsh7TTDcd", new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc), null });
+                values: new object[] { 1, new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc), null, "luisnc@gmail.com", false, true, "Santiago Noh", "wOSvnHHm90dfvB7PQy3hQdQBe9ZVFkam7a5zihYhZDLFRvx7F2W7vl1W6QQrWuUB", new DateTime(2025, 12, 3, 0, 0, 0, 0, DateTimeKind.Utc), null });
 
             migrationBuilder.CreateIndex(
                 name: "IX_Profiles_UserId",
                 table: "Profiles",
                 column: "UserId",
                 unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Users_Email",
+                table: "Users",
+                column: "Email",
+                unique: true,
+                filter: "[Email] IS NOT NULL");
         }
 
         /// <inheritdoc />

@@ -7,6 +7,10 @@ namespace Course.Profile.Domain.Validators.User
     {
         public RegisterValidator() 
         {
+            RuleFor(x => x.UserName)
+                .NotNull()
+                .NotEmpty();
+
             RuleFor(r => r.Email)
                 .NotNull()
                 .EmailAddress();

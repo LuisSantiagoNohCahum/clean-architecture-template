@@ -1,4 +1,4 @@
-﻿namespace Course.Profile.Infrastructure.AppBbContext.Configurations;
+﻿namespace Course.Profile.Infrastructure.AppDbContext.Configurations;
 
 using Course.Profile.Application.Helpers;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -13,11 +13,11 @@ public class UserConfiguration: IEntityTypeConfiguration<User>
             .WithOne(p => p.User)
             .HasForeignKey<Profile>(p => p.UserId)
             .IsRequired();
-        
+
         // Remark. Set as UNIQUE validation to avoid duplicate emails in database.
         builder
-            .Property(u => u.Email)
-            .IsRequired();
+            .HasIndex(p => p.Email)
+            .IsUnique();
 
         // Remark. For Seeds - EfCore use the key id for find if this user exist before insert.
         builder.HasData(

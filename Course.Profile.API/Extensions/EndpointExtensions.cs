@@ -1,7 +1,7 @@
 ﻿using System.Reflection;
 using Course.Profile.API.Abstractions;
 using Course.Profile.API.Common;
-using Course.Profile.Infrastructure.AppBbContext;
+using Course.Profile.Infrastructure.AppDbContext;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 

@@ -1,10 +1,10 @@
 ﻿using System.Security.Claims;
-using Course.Profile.Infrastructure.AppBbContext.Configurations;
+using Course.Profile.Infrastructure.AppDbContext.Configurations;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-namespace Course.Profile.Infrastructure.AppBbContext;
+namespace Course.Profile.Infrastructure.AppDbContext;
 using Profile = Domain.Models.Profile;
 
 public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IServiceProvider serviceProvider) // TODO. Change to session wrapper
@@ -17,7 +17,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        // Remark. Suppres EF Core 9 pending changes warning.
+        // Remark. Suppress EF Core 9 pending changes warning.
         optionsBuilder.ConfigureWarnings(w => w.Ignore(RelationalEventId.PendingModelChangesWarning));
     }
 
