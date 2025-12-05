@@ -8,7 +8,7 @@ namespace Course.Profile.Application.Services
                              IRefreshTokenRepository refreshTokenRepository) 
         : IAuthService
     {
-        public async Task<Response<AuthTokensResponse>> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
+        public async Task<AuthTokensResponse> LoginAsync(LoginRequest request, CancellationToken cancellationToken)
         {
             var user = await GetUserOrThrowAsync(request.Email, cancellationToken);
 
@@ -21,14 +21,14 @@ namespace Course.Profile.Application.Services
             var tokenEntity = await refreshTokenRepository.GetAsync(rt => rt.UserId == user.Id, cancellationToken);
             await SaveRefreshTokenAsync(new (refreshToken, user.Id, request.KeepSessionAlive), tokenEntity, cancellationToken);
 
-            return Response.Success<AuthTokensResponse>(new ()
+            return new ()
             {
                 AccessToken = accessToken,
                 RefreshToken = refreshToken
-            });
+            };
         }
 
-        public async Task<Response<AuthTokensResponse>> RenewTokensAsync(RenewTokensRequest request, CancellationToken cancellationToken)
+        public async Task<AuthTokensResponse> RenewTokensAsync(RenewTokensRequest request, CancellationToken cancellationToken)
         {
             var tokenEntity = await refreshTokenRepository.GetAsync(rt => rt.Token.Equals(request.RefreshToken), cancellationToken);
             
@@ -42,11 +42,11 @@ namespace Course.Profile.Application.Services
             bool keepSessionAlive = (tokenEntity.ExpiresOn - DateTime.UtcNow).TotalMinutes > 60;
             await SaveRefreshTokenAsync(new(refreshToken, userId, keepSessionAlive), tokenEntity, cancellationToken);
             
-            return Response.Success<AuthTokensResponse>(new () 
+            return new () 
             { 
                 AccessToken = accessToken, 
                 RefreshToken = refreshToken 
-            });
+            };
         }
 
         public async Task<bool> RemoveTokensAsync(int userId, CancellationToken cancellationToken)

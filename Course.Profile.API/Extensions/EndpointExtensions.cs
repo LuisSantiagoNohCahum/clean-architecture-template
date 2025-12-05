@@ -19,7 +19,7 @@ public static class EndpointExtensions
     public static WebApplication MapEndpoints(this WebApplication app, RouteGroupBuilder routeBuilder = null)
     {
         // Remark. Difference between GetService<> and GetRequiredService<>
-        var endpoints = app.Services.GetRequiredService<IEnumerable<IEndpoint>>();
+        var endpoints = app.Services.CreateScope().ServiceProvider.GetRequiredService<IEnumerable<IEndpoint>>();
         IEndpointRouteBuilder route = routeBuilder is null ? app : routeBuilder;
 
         foreach (var endpoint in endpoints)

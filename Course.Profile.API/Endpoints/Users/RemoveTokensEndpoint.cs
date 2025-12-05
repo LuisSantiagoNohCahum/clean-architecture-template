@@ -1,20 +1,21 @@
 ﻿namespace Course.Profile.API.Endpoints.Users;
 
-public sealed class RemoveTokensEndpoint : IEndpoint
+public sealed class RemoveTokensEndpoint(IAuthService authService): MinimalEndpoint<int, bool>
 {
-    public RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+    protected override void Configure()
     {
-        return routeBuilder.MapDelete("/Users/{id:int}/RemoveTokens", HandleAsync)
-            .WithTags(EndpointTags.Users)
-            .WithDescription("Permite remover todos los tokens de actualización del usuario.")
-            .Produces<bool>(StatusCodes.Status200OK)
-            .RequireAuthorization();
+        WithRoute("/Users/{id:int}/RemoveTokens");
+        WithMethod(MinimalHttpMethod.Delete);
+        WithConfiguration(o =>
+            {
+                o.AllowRequestDocs = false;
+                o.Configurations = (e) =>
+                    e.WithDescription("Permite remover todos los tokens de actualización del usuario.")
+                     .RequireAuthorization();
+            });
     }
 
-    private async Task<IResult> HandleAsync(int id, IAuthService authService, CancellationToken cancellationToken)
-    {
-        bool response = await authService.RemoveTokensAsync(id, cancellationToken);
-        return Results.Ok(response);
-    }
+    protected override async Task<bool> HandleAsync(int id, CancellationToken cancellationToken)
+        => await authService.RemoveTokensAsync(id, cancellationToken);
 }
 

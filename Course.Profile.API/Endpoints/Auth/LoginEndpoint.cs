@@ -3,20 +3,19 @@ using Course.Profile.Domain.Responses.Auth;
 
 namespace Course.Profile.API.Endpoints.Auth;
 
-public sealed class LoginEndpoint: IEndpoint
+public sealed class LoginEndpoint(IAuthService authService): MinimalEndpoint<LoginRequest, AuthTokensResponse>
 {
-    public RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+    protected override void Configure()
     {
-        return routeBuilder.MapPost("/Auth/Login", HandleAsync)
-            .WithTags(EndpointTags.Auth)
-            .WithDescription("Permite iniciar sesión y obtener los tokens de autenticación.")
-            .Accepts<LoginRequest>(CommonConstants.ApplicationJson)
-            .Produces<Response<AuthTokensResponse>>(StatusCodes.Status200OK);
+        WithRoute("/Auth/Login");
+        WithMethod(MinimalHttpMethod.Post);
+        WithConfiguration(o => 
+        {
+            o.Configurations = (e) =>
+                e.WithDescription("Permite iniciar sesión y obtener los tokens de autenticación.");
+        });
     }
 
-    private async Task<IResult> HandleAsync([FromBody] LoginRequest request, IAuthService authService, CancellationToken cancellationToken)
-    {
-        var response = await authService.LoginAsync(request, cancellationToken);
-        return Results.Ok(response);
-    }
+    protected override async Task<AuthTokensResponse> HandleAsync(LoginRequest request, CancellationToken cancellationToken)
+        => await authService.LoginAsync(request, cancellationToken);
 }

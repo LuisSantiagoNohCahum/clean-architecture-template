@@ -2,22 +2,21 @@
 
 namespace Course.Profile.API.Endpoints.Users;
 
-public sealed class RegisterEndpoint : IEndpoint
+public sealed class RegisterEndpoint(IUserService userService): MinimalEndpoint<RegisterRequest, string>
 {
-    public RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+    protected override void Configure()
     {
-        return routeBuilder.MapPost("/Users/Register", HandleAsync)
-            .WithTags(EndpointTags.Users)
-            .WithDescription("Permite registrar un nuevo usuario.")
-            .Accepts<RegisterRequest>(CommonConstants.ApplicationJson)
-            .Produces<Response<string>>(StatusCodes.Status200OK)
-            .RequireAuthorization();
+        WithRoute("/Users/Register");
+        WithMethod(MinimalHttpMethod.Post);
+        WithConfiguration(o =>
+        {
+            o.Configurations = (e) => e
+                .WithDescription("Permite registrar un nuevo usuario.")
+                .RequireAuthorization();
+        });
     }
 
-    private async Task<IResult> HandleAsync([FromBody] RegisterRequest request, IUserService userService, CancellationToken cancellationToken)
-    {
-        var response = await userService.RegisterAsync(request, cancellationToken);
-        return Results.Ok(response);
-    }
+    protected override async Task<string> HandleAsync(RegisterRequest request, CancellationToken cancellationToken)
+        => await userService.RegisterAsync(request, cancellationToken);
 }
 

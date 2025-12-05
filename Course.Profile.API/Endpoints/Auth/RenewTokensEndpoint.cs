@@ -3,21 +3,18 @@ using Course.Profile.Domain.Responses.Auth;
 
 namespace Course.Profile.API.Endpoints.Auth;
 
-public sealed class RenewTokensEndpoint : IEndpoint
+public sealed class RenewTokensEndpoint(IAuthService authService): MinimalEndpoint<RenewTokensRequest, AuthTokensResponse>
 {
-    public RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+    protected override void Configure()
     {
-        return routeBuilder.MapPost("/Auth/RenewTokens", HandleAsync)
-            .WithTags(EndpointTags.Auth)
-            .WithDescription("Permite renovar los tokens de acceso mediante un token de actualizacón.")
-            .Accepts<RenewTokensRequest>(CommonConstants.ApplicationJson)
-            .Produces<Response<AuthTokensResponse>>(StatusCodes.Status200OK);
+        WithRoute("/Auth/RenewTokens");
+        WithMethod(MinimalHttpMethod.Post);
+        WithConfiguration(o =>
+            o.Configurations = (e) =>
+                e.WithDescription("Permite renovar los tokens de acceso mediante un token de actualizacón."));
     }
 
-    private async Task<IResult> HandleAsync(RenewTokensRequest request, IAuthService authService, CancellationToken cancellationToken)
-    {
-        var response = await authService.RenewTokensAsync(request, cancellationToken);
-        return Results.Ok(response);
-    }
+    protected override async Task<AuthTokensResponse> HandleAsync(RenewTokensRequest request, CancellationToken cancellationToken)
+        => await authService.RenewTokensAsync(request, cancellationToken);
 }
 

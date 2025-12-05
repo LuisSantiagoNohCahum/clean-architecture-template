@@ -4,7 +4,7 @@ namespace Course.Profile.Application.Services;
 
 public sealed class UserService(IUserRepository userRepository): IUserService
 {
-    public async Task<Response<string>> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken)
+    public async Task<string> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken)
     {
         // Remark. Dont check if is active because need know if anyway exist.
         if (await userRepository.AnyAsync(u => u.Email.Equals(request.Email), cancellationToken))
@@ -23,10 +23,8 @@ public sealed class UserService(IUserRepository userRepository): IUserService
 
         await userRepository.InsertAsync(user, cancellationToken);
 
-        return new () 
-        { 
-            Data = $"Se registro un nuevo usuario con el id {user?.Id}" 
-        };
+        return $"Se registro un nuevo usuario con el id {user?.Id}";
+        
     }
 }
 

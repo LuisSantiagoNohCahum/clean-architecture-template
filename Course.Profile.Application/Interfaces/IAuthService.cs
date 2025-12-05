@@ -5,8 +5,8 @@ namespace Course.Profile.Application.Interfaces;
 
 public interface IAuthService
 {
-    Task<Response<AuthTokensResponse>> LoginAsync(LoginRequest request, CancellationToken cancellationToken);
+    Task<AuthTokensResponse> LoginAsync(LoginRequest request, CancellationToken cancellationToken);
     Task<bool> RemoveTokensAsync(int userId, CancellationToken cancellationToken);
-    Task<Response<AuthTokensResponse>> RenewTokensAsync(RenewTokensRequest request, CancellationToken cancellationToken);
+    Task<AuthTokensResponse> RenewTokensAsync(RenewTokensRequest request, CancellationToken cancellationToken);
 }
 

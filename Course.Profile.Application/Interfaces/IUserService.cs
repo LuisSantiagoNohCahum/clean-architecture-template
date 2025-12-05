@@ -4,6 +4,6 @@ namespace Course.Profile.Application.Interfaces;
 
 public interface IUserService
 {
-    Task<Response<string>> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken);
+    Task<string> RegisterAsync(RegisterRequest request, CancellationToken cancellationToken);
 }
 
