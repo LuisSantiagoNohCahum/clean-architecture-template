@@ -8,12 +8,9 @@ public sealed class RegisterEndpoint(IUserService userService): MinimalEndpoint<
     {
         WithRoute("/Users/Register");
         WithMethod(MinimalHttpMethod.Post);
-        WithConfiguration(o =>
-        {
-            o.Configurations = (e) => e
+        WithConfiguration(e => e
                 .WithDescription("Permite registrar un nuevo usuario.")
-                .RequireAuthorization();
-        });
+                .RequireAuthorization());
     }
 
     protected override async Task<string> HandleAsync(RegisterRequest request, CancellationToken cancellationToken)

@@ -9,8 +9,7 @@ public sealed class RenewTokensEndpoint(IAuthService authService): MinimalEndpoi
     {
         WithRoute("/Auth/RenewTokens");
         WithMethod(MinimalHttpMethod.Post);
-        WithConfiguration(o =>
-            o.Configurations = (e) =>
+        WithConfiguration(e =>
                 e.WithDescription("Permite renovar los tokens de acceso mediante un token de actualizacón."));
     }
 

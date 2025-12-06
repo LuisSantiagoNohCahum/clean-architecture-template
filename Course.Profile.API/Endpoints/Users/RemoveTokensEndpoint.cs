@@ -2,20 +2,18 @@
 
 public sealed class RemoveTokensEndpoint(IAuthService authService) : MinimalEndpoint<int, bool>
 {
+    protected override bool AllowRequestDocs => false;
+
     protected override void Configure()
     {
-        WithRoute("/Users/{id:int}/RemoveTokens");
+        WithRoute("/Users/{request:int}/RemoveTokens");
         WithMethod(MinimalHttpMethod.Delete);
-        WithConfiguration(o =>
-            {
-                o.AllowRequestDocs = false;
-                o.Configurations = (e) =>
-                    e.WithDescription("Permite remover todos los tokens de actualización del usuario.")
-                     .RequireAuthorization();
-            });
+        WithConfiguration(e => e
+            .WithDescription("Permite remover todos los tokens de actualización del usuario.")
+            .RequireAuthorization());
     }
 
-    protected override async Task<bool> HandleAsync(int id, CancellationToken cancellationToken)
-        => await authService.RemoveTokensAsync(id, cancellationToken);
+    protected override async Task<bool> HandleAsync(int request, CancellationToken cancellationToken)
+        => await authService.RemoveTokensAsync(request, cancellationToken);
 }
 

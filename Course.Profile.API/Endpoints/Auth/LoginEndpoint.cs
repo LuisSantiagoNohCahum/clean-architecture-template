@@ -9,11 +9,8 @@ public sealed class LoginEndpoint(IAuthService authService): MinimalEndpoint<Log
     {
         WithRoute("/Auth/Login");
         WithMethod(MinimalHttpMethod.Post);
-        WithConfiguration(o => 
-        {
-            o.Configurations = (e) =>
-                e.WithDescription("Permite iniciar sesión y obtener los tokens de autenticación.");
-        });
+        WithConfiguration(e =>
+                e.WithDescription("Permite iniciar sesión y obtener los tokens de autenticación."));
     }
 
     protected override async Task<AuthTokensResponse> HandleAsync(LoginRequest request, CancellationToken cancellationToken)

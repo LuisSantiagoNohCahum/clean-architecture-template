@@ -1,16 +1,16 @@
 ﻿namespace Course.Profile.API.Endpoints;
 
-//public class WithoutResponseEndpoint : MinimalEndpoint.WithoutResponse<int>
-//{
-//    protected override void Configure()
-//    {
-//        WithRoute("/Without/Response/{id: int}");
-//    }
+public sealed class WithoutResponseEndpoint : MinimalEndpoint.WithoutResponse<int>
+{
+    protected override bool AllowRequestDocs => false;
 
-//    protected override async Task ExecuteAsync(int id, CancellationToken ct)
-//    {
-//        Console.WriteLine($"Imprimiendo {id}");
-//        await Task.Delay(3000);
-//    }
-//}
+    protected override void Configure()
+        => WithRoute("/Without/Response/{request:int}");
+
+    protected override async Task HandleAsync([FromRoute]int request, CancellationToken ct)
+    {
+        Console.WriteLine($"Imprimiendo {request}");
+        await Task.Delay(3000);
+    }
+}
 
