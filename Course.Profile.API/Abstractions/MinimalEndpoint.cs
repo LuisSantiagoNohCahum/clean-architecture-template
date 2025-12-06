@@ -2,6 +2,9 @@
 
 namespace Course.Profile.API.Abstractions;
 
+[AttributeUsage(AttributeTargets.Method, Inherited = true)]
+public class HandleMethod : Attribute;
+
 public abstract class MinimalEndpoint<TRequest, TResponse> : IEndpoint
 {
     private const string FallbackRoute = "/";
@@ -31,19 +34,39 @@ public abstract class MinimalEndpoint<TRequest, TResponse> : IEndpoint
     }
 
     private RouteHandlerBuilder GetConfiguredEndpoint(IEndpointRouteBuilder routeBuilder)
-        => HttpMethod switch
+    {
+        var handler = GetType().GetRootType().GetMethods(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public)
+            .Where(m =>
+                m.Name.StartsWith(nameof(ExecAsync), StringComparison.InvariantCultureIgnoreCase) &&
+                m.GetCustomAttribute<HandleMethod>() is not null
+            )
+            .FirstOrDefault();
+        
+        
+        //var obj = new Demo();
+        //var method = typeof(Demo).GetMethod(nameof(Demo.Add));
+        //Delegate del = EndpointDelegateFactory.CreateDelegateWithFixedArgs(method, obj, 5);
+        //var value = del.DynamicInvoke(10, 2);
+        
+        var del = EndpointDelegateFactory.CreateDelegateWithFixedArgs(handler, this, new Empty());
+        var delegateHandler = handler?.CreateEndpointHandler(this)
+            ?? throw new NotImplementedException($"Handle method is not defined in the current {GetType().Name} instance.");
+        delegateHandler = del;
+        return HttpMethod switch
         {
-            MinimalHttpMethod.Get => routeBuilder.MapGet(Route, ExecuteAsync),
-            MinimalHttpMethod.Post => routeBuilder.MapPost(Route, ExecuteAsync),
-            MinimalHttpMethod.Put => routeBuilder.MapPut(Route, ExecuteAsync),
-            MinimalHttpMethod.Delete => routeBuilder.MapDelete(Route, ExecuteAsync),
-            MinimalHttpMethod.Patch => routeBuilder.MapPatch(Route, ExecuteAsync),
-            MinimalHttpMethod.Options => routeBuilder.MapMethods(Route, ["OPTIONS"], ExecuteAsync),
-            MinimalHttpMethod.Head => routeBuilder.MapMethods(Route, ["GET", "HEAD"], ExecuteAsync),
+            MinimalHttpMethod.Get => routeBuilder.MapGet(Route, delegateHandler),
+            MinimalHttpMethod.Post => routeBuilder.MapPost(Route, delegateHandler),
+            MinimalHttpMethod.Put => routeBuilder.MapPut(Route, delegateHandler),
+            MinimalHttpMethod.Delete => routeBuilder.MapDelete(Route, delegateHandler),
+            MinimalHttpMethod.Patch => routeBuilder.MapPatch(Route, delegateHandler),
+            MinimalHttpMethod.Options => routeBuilder.MapMethods(Route, ["OPTIONS"], delegateHandler),
+            MinimalHttpMethod.Head => routeBuilder.MapMethods(Route, ["GET", "HEAD"], delegateHandler),
             _ => throw new NotImplementedException()
         };
+    }
 
-    private async Task<IResult> ExecuteAsync(TRequest request, CancellationToken cancellationToken)
+    [HandleMethod]
+    private async Task<IResult> ExecAsync(TRequest request, CancellationToken cancellationToken)
     {
         var response = await HandleAsync(request, cancellationToken);
 
@@ -83,6 +106,14 @@ public abstract class MinimalEndpoint<TRequest, TResponse> : IEndpoint
     }
 
     protected abstract Task<TResponse> HandleAsync(TRequest request, CancellationToken cancellationToken);
+}
+
+public class Demo
+{
+    public int Add(int a, int b, int c)
+    {
+        return a + b + c;
+    }
 }
 
 

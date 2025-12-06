@@ -1,9 +1,15 @@
-﻿namespace Course.Profile.API.Endpoints;
+﻿
+namespace Course.Profile.API.Endpoints;
 
-public class CustomEndpoint : IEndpoint
+public class CustomEndpoint : MinimalEndpoint.WithoutRequest<string>
 {
-    public RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
+    protected override void Configure()
     {
-        return routeBuilder.MapGet("/Custom", async (Empty _) => await Task.FromResult(""));
+        WithRoute("/Custom");
+    }
+
+    protected override async Task<string> ExecuteAsync(CancellationToken ct)
+    {
+        return await Task.FromResult("Hello world");
     }
 }

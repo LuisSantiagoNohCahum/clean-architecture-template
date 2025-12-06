@@ -1,6 +1,6 @@
 ﻿namespace Course.Profile.API.Endpoints.Users;
 
-public sealed class RemoveTokensEndpoint(IAuthService authService): MinimalEndpoint<int, bool>
+public sealed class RemoveTokensEndpoint(IAuthService authService) : MinimalEndpoint<int, bool>
 {
     protected override void Configure()
     {
