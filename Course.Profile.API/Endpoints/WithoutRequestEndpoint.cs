@@ -1,5 +1,4 @@
-﻿
-namespace Course.Profile.API.Endpoints;
+﻿namespace Course.Profile.API.Endpoints;
 
 public class WithoutRequestEndpoint : MinimalEndpoint.WithoutRequest<string>
 {

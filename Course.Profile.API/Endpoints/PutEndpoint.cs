@@ -1,19 +1,9 @@
 ﻿
 namespace Course.Profile.API.Endpoints
 {
-    internal sealed class PutEntity 
-    {
-        public string Email { get; set; }
-        public string Name { get; set; }
-    }
-    internal sealed class PutDto
-    {
-        [FromRoute]
-        public int UserId { get; set; }
+    internal sealed record PutEntity(string Email, string Name);
 
-        [FromBody]
-        public PutEntity UpdateData { get; set; }
-    };
+    internal sealed record PutDto([FromRoute] int UserId, [FromBody] PutEntity UpdateData);
 
     internal class PutEndpoint : MinimalEndpoint<PutDto, string>
     {

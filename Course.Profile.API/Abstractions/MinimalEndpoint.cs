@@ -1,6 +1,8 @@
 ﻿namespace Course.Profile.API.Abstractions;
 
-public abstract class MinimalEndpoint<TRequest, TResponse> : EndpointBase
+public abstract class MinimalEndpoint<TRequest, TResponse> : MinimalEndpointBase 
+    where TRequest: class 
+    where TResponse : notnull 
 {
     protected virtual bool AllowRequestDocs => true;
     protected virtual bool AllowResponseDocs => true;
@@ -19,8 +21,7 @@ public abstract class MinimalEndpoint<TRequest, TResponse> : EndpointBase
         return Configurations is null ? endpoint : Configurations.Invoke(endpoint);
     }
 
-    // [AsParameters] TRequest
-    private async Task<IResult> ExecuteAsync(TRequest request, CancellationToken cancellationToken)
+    private async Task<IResult> ExecuteAsync([AsParameters] TRequest request, CancellationToken cancellationToken)
     { 
         var response = await HandleAsync(request, cancellationToken);
         return Results.Ok(response);
@@ -29,7 +30,7 @@ public abstract class MinimalEndpoint<TRequest, TResponse> : EndpointBase
     protected abstract Task<TResponse> HandleAsync(TRequest request, CancellationToken cancellationToken);
 }
 
-public abstract class MinimalEndpoint: EndpointBase
+public abstract class MinimalEndpoint: MinimalEndpointBase
 {
     protected sealed override Delegate ExecuteDelegate => ExecuteAsync;
     public sealed override RouteHandlerBuilder MapEndpoint(IEndpointRouteBuilder routeBuilder)
@@ -46,7 +47,7 @@ public abstract class MinimalEndpoint: EndpointBase
 
     protected abstract Task HandleAsync(CancellationToken cancellationToken);
 
-    public abstract class WithoutRequest<TResponse> : EndpointBase
+    public abstract class WithoutRequest<TResponse> : MinimalEndpointBase where TResponse : notnull
     {
         protected virtual bool AllowResponseDocs => true;
         protected sealed override Delegate ExecuteDelegate => ExecuteAsync;
@@ -68,7 +69,7 @@ public abstract class MinimalEndpoint: EndpointBase
         protected abstract Task<TResponse> HandleAsync(CancellationToken cancellationToken);
     }
 
-    public abstract class WithoutResponse<TRequest> : EndpointBase
+    public abstract class WithoutResponse<TRequest> : MinimalEndpointBase where TRequest : class 
     {
         protected virtual bool AllowRequestDocs => true;
         protected sealed override Delegate ExecuteDelegate => ExecuteAsync;
@@ -81,7 +82,7 @@ public abstract class MinimalEndpoint: EndpointBase
             return Configurations is null ? endpoint : Configurations.Invoke(endpoint);
         }
 
-        private async Task<IResult> ExecuteAsync(TRequest request, CancellationToken cancellationToken)
+        private async Task<IResult> ExecuteAsync([AsParameters] TRequest request, CancellationToken cancellationToken)
         {
             await HandleAsync(request, cancellationToken);
             return Results.Ok();

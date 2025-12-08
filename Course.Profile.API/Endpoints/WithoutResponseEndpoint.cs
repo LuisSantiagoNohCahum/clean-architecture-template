@@ -1,15 +1,16 @@
 ﻿namespace Course.Profile.API.Endpoints;
 
-public sealed class WithoutResponseEndpoint : MinimalEndpoint.WithoutResponse<int>
+public sealed record WithoutRequest(int Id, [FromQuery] int Take);
+public sealed class WithoutResponseEndpoint : MinimalEndpoint.WithoutResponse<WithoutRequest>
 {
     protected override bool AllowRequestDocs => false;
 
     protected override void Configure()
-        => WithRoute("/Without/Response/{request:int}");
+        => WithRoute("/Without/Response/{id}");
 
-    protected override async Task HandleAsync([FromRoute]int request, CancellationToken ct)
+    protected override async Task HandleAsync(WithoutRequest request, CancellationToken ct)
     {
-        Console.WriteLine($"Imprimiendo {request}");
+        Console.WriteLine($"Imprimiendo {request.Id}");
         await Task.Delay(3000);
     }
 }

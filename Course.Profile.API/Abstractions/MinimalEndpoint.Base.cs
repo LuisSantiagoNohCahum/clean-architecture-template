@@ -2,7 +2,7 @@
 
 namespace Course.Profile.API.Abstractions;
 
-public abstract class EndpointBase: IEndpoint
+public abstract class MinimalEndpointBase: IEndpoint
 {
     private const string FallbackRoute = "/";
     private const string EndpointPrefix = "endpoint";
@@ -29,7 +29,7 @@ public abstract class EndpointBase: IEndpoint
         => WithRoute(string.Empty);
 
     /// <summary>
-    /// Configure the endpoint route.
+    /// Configure the endpoint route.(Add extensions methods to configure the current endpoint as builder pattren)
     /// </summary>
     /// <param name="route"></param>
     /// <remarks>Avoid parse the route params (as :int, :guid, etc.) when these is included in request complex model.</remarks>
@@ -52,10 +52,9 @@ public abstract class EndpointBase: IEndpoint
 
     private string GetDefaultRoute()
     {
-        var endpoint = GetType();
         var splitFlags = StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries;
-        var tagName = endpoint.Namespace?.Split('.', splitFlags).LastOrDefault();
-        var endpointName = endpoint.Name.Replace(EndpointPrefix, string.Empty, StringComparison.InvariantCultureIgnoreCase);
+        var tagName = GetType().Namespace?.Split('.', splitFlags).LastOrDefault();
+        var endpointName = GetType().Name.Replace(EndpointPrefix, string.Empty, StringComparison.InvariantCultureIgnoreCase);
         return string.Format("{0}{1}{0}{2}", FallbackRoute, tagName, endpointName);
     }
 

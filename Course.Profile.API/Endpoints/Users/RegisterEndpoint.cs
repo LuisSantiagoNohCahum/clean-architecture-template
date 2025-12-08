@@ -2,8 +2,12 @@
 
 namespace Course.Profile.API.Endpoints.Users;
 
-public sealed class RegisterEndpoint(IUserService userService): MinimalEndpoint<RegisterRequest, string>
+
+public sealed record RegisterRequest2([FromBody] RegisterRequest Body);
+
+public sealed class RegisterEndpoint(IUserService userService): MinimalEndpoint<RegisterRequest2, string>
 {
+    protected override bool AllowRequestDocs => true;
     protected override void Configure()
     {
         WithRoute("/Users/Register");
@@ -13,7 +17,7 @@ public sealed class RegisterEndpoint(IUserService userService): MinimalEndpoint<
                 .RequireAuthorization());
     }
 
-    protected override async Task<string> HandleAsync(RegisterRequest request, CancellationToken cancellationToken)
-        => await userService.RegisterAsync(request, cancellationToken);
+    protected override async Task<string> HandleAsync(RegisterRequest2 request, CancellationToken cancellationToken)
+        => await userService.RegisterAsync(request.Body, cancellationToken);
 }
 
